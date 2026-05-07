@@ -1,6 +1,8 @@
 import math
 import random
-import snntorch
+
+import snntorch as snn
+import torch
 
 import matplotlib.pyplot as plt
 import matplotlib.patches as patches
@@ -83,7 +85,7 @@ class Simulation:
 
             reward, spike_history = self.run_episode()
 
-            self.snn.updateWeights(reward, spike_history)
+            self.snn.updateWeightsBPTT(reward, spike_history)
 
             if episode % 10 == 0:
                 print(episode, reward)
@@ -265,8 +267,32 @@ class SNNController:
     def __init__(self):
         pass
 
-    def snn_pass(self):
-        pass
+    def snn_pass(self, distance):
+        # to convert the distance we need to first squish it between 0 and 1
+        # then we use spikegen.rate(data, num_steps=num_steps). i think 10 is a good number but idk
+        # research wether we should use rate or latency coding for a solid value
+
+        # # layer parameters
+        # num_inputs = 784
+        # num_hidden = 1000
+        # num_outputs = 10
+        # beta = 0.99
+
+        # # initialize layers
+        # fc1 = nn.Linear(num_inputs, num_hidden)
+        # lif1 = snn.Leaky(beta=beta)
+        # fc2 = nn.Linear(num_hidden, num_outputs)
+        # lif2 = snn.Leaky(beta=beta)
+
+        # # Initialize hidden states
+        # mem1 = lif1.init_leaky()
+        # mem2 = lif2.init_leaky()
+
+        # # record outputs
+        # mem2_rec = []
+        # spk1_rec = []
+        # spk2_rec = []
+
 
     def load_weights(self):
         pass
@@ -274,5 +300,8 @@ class SNNController:
     def save_weights(self):
         pass
 
-    def updateWeights(self):
+    def updateWeightsBPTT(self):
+        pass
+
+    def updateWeightsSTDP(self):
         pass
